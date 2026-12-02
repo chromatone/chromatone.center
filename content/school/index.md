@@ -1,9 +1,9 @@
 ---
 title: School
-description: In-person group classes in short courses as a great step up in content creation
+description: Online courses about music theory, performance, production and programming
 layout: iframe
-date: 2021-01-24
-cover: photo.jpeg
+date: 2026-12-02
+cover: cover.jpg
 topContent: true
 iframe: https://school.chromatone.center
 buttons:

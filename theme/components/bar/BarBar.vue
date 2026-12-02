@@ -69,6 +69,15 @@ nav.bar
   .spacer
 
   a.button(
+    title="School"
+    href="/school/"
+    :class="{ active: route.path.includes('school') }"
+    v-tooltip.right="'School'"
+    aria-label="School"
+    )
+    .transition.scale-100.hover-op-100.op-70.i-cil-education
+
+  a.button(
     title="Projects"
     href="/projects/"
     :class="{ active: route.path.includes('projects') }"

@@ -70,7 +70,8 @@ nav.bar
 
   a.button(
     title="School"
-    href="/school/"
+    href="https://school.chromatone.center/"
+    target="_blank"
     :class="{ active: route.path.includes('school') }"
     v-tooltip.right="'School'"
     aria-label="School"

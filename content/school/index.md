@@ -2,7 +2,7 @@
 title: School
 description: Online courses about music theory, performance, production and programming
 layout: iframe
-date: 2026-12-02
+date: 2021-01-24
 cover: cover.jpg
 topContent: true
 iframe: https://school.chromatone.center

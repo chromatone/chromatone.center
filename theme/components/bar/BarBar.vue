@@ -75,7 +75,7 @@ nav.bar
     v-tooltip.right="'School'"
     aria-label="School"
     )
-    .transition.scale-100.hover-op-100.op-70.i-cil-education
+    .i-ph-student
 
   //- a.button(
   //-   title="Projects"
@@ -93,7 +93,7 @@ nav.bar
     v-tooltip.right="'Tutorship'"
     aria-label="Tutorship"
     )
-    .i-la-chalkboard-teacher
+    .i-hugeicons-teaching
 
   a.button(
     title="Shop"

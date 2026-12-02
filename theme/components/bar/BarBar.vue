@@ -77,19 +77,16 @@ nav.bar
     )
     .transition.scale-100.hover-op-100.op-70.i-cil-education
 
-  a.button(
-    title="Projects"
-    href="/projects/"
-    :class="{ active: route.path.includes('projects') }"
-    v-tooltip.right="'Projects'"
-    aria-label="Projects"
-    )
-    .transition.scale-100.hover-op-100.op-70.i-la-layer-group
-
-
+  //- a.button(
+  //-   title="Projects"
+  //-   href="/projects/"
+  //-   :class="{ active: route.path.includes('projects') }"
+  //-   v-tooltip.right="'Projects'"
+  //-   aria-label="Projects"
+  //-   )
+  //-   .transition.scale-100.hover-op-100.op-70.i-la-layer-group
 
   a.button(
-
     title="tutor"
     href="/tutor/"
     :class="{ active: route.path.includes('tutor') }"

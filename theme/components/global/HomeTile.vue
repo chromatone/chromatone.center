@@ -33,7 +33,7 @@ const children = useChildren({ path: props.item.url }, data)
         .i-la-star(v-if="item?.frontmatter?.title == 'Support'")
         .i-la-at(v-if="item?.frontmatter?.title == 'Contacts'")
         .i-la-chalkboard-teacher(v-if="item?.frontmatter?.title == 'Tutorship'")
-        .i-bxs-school(v-if="item?.frontmatter?.title == 'School'")
+        .i-ph-student(v-if="item?.frontmatter?.title == 'School'")
       .text-3xl.font-bold.underline.underline-4(
         :style="{ textDecorationColor: lchToHsl(i, total) }"
       ) {{ item?.frontmatter?.title }}

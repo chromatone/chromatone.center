@@ -80,7 +80,8 @@ midi-notes(v-if="!params.pure && !params.nokeys")
             :total="children.length")  
           .flex.flex-col.gap-4(style="flex: 1 1 420px;")
             youtube-embed(:video="f?.youtube" v-if="f?.youtube")
-      content#content
+      main#content.max-w-65ch.mx-auto
+        content
       //- page-footer(v-if="!params.pure && !params.nofooter")
   template(v-else)
     transition(name="fade")

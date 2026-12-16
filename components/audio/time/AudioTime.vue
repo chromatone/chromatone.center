@@ -73,13 +73,13 @@ const { render, audio } = useElementary()
   .flex.flex-wrap.m-2.is-group.flex.flex-wrap
     .p-1.rounded-full(:style="{ backgroundColor: time.pulse ? 'currentColor' : 'transparent' }")
     button.text-button(@click="time.isPlaying ? transport.pause() : transport.play()")
-      .i-la-play(v-if="!time.isPlaying")
-      .i-la-pause(v-else)
+      .i-hugeicons-play(v-if="!time.isPlaying")
+      .i-hugeicons-pause(v-else)
     button.text-button(@click="transport.stop()")
-      .i-la-stop
+      .i-hugeicons-stop
     button.text-button(@click="controls['time:click'] = controls['time:click'] ? 0 : 1") Press
-      .i-la-volume-up(v-if="controls['time:click']")
-      .i-la-volume-mute(v-else)
+      .i-hugeicons-volume-up(v-if="controls['time:click']")
+      .i-hugeicons-volume-mute(v-else)
 
     template(v-for="(group, title) in groups" :key="title") 
       ControlRotary(

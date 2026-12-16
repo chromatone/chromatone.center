@@ -32,27 +32,27 @@ nav.bar
     v-tooltip.right="'Chromatone'"
     aria-label="Back to main page"
     )
-    img.cursor-pointer.mt-3.mb-2.w-10(src="https://chromatone.center/media/logo/smooth.svg", alt="Chromatone logo" title="Chromatone")
+    img.cursor-pointer.mt-3.mb-2.w-10.rotate-180deg(src="https://chromatone.center/media/logo/smooth.svg", alt="Chromatone logo" title="Chromatone")
 
 
   button(
     :inert="theoryOpen"
     @click="theoryOpen = !theoryOpen"
     :class="{ active: theoryOpen || route.path.includes('theory') }"
-    title="Theory"
+    title="Theory Articles"
     aria-label="Toggle theory navigation panel"
-    v-tooltip.right="'Theory'"
+    v-tooltip.right="'Theory Articles'"
     )
-    .i-la-book
+    .i-hugeicons-library-big
   button(
     :inert="practiceOpen"
     @click="practiceOpen = !practiceOpen"
     :class="{ active: practiceOpen || route.path.includes('practice') }"
-    title="Practice"
+    title="Practice Apps"
     aria-label="Toggle practice navigation panel"
-    v-tooltip.right="'Practice'"
+    v-tooltip.right="'Practice Apps'"
     )
-    .i-la-hand-point-up
+    .i-hugeicons-touch-08
 
   .spacer
 
@@ -61,22 +61,22 @@ nav.bar
     :inert="searchOpen"
     @click="searchOpen = !searchOpen"
     :class="{ active: searchOpen, 'touch-action-none': searchOpen }"
-    v-tooltip.right="'Search'"
+    v-tooltip.right="'Search Panel'"
     aria-label="Toggle search panel"
     )
-    .i-la-search
+    .i-hugeicons-search-02
 
   .spacer
 
   a.button(
-    title="School"
+    title="School: Courses teaching music theory and practice"
     href="https://school.chromatone.center/"
     target="_blank"
     :class="{ active: route.path.includes('school') }"
-    v-tooltip.right="'School'"
+    v-tooltip.right="'School Courses'"
     aria-label="School"
     )
-    .i-ph-student
+    .i-hugeicons-teacher
 
   //- a.button(
   //-   title="Projects"
@@ -88,22 +88,22 @@ nav.bar
   //-   .transition.scale-100.hover-op-100.op-70.i-la-layer-group
 
   a.button(
-    title="tutor"
+    title="Tutorship Sessions"
     href="/tutor/"
     :class="{ active: route.path.includes('tutor') }"
-    v-tooltip.right="'Tutorship'"
-    aria-label="Tutorship"
+    v-tooltip.right="'Tutorship Sessions'"
+    aria-label="Tutorship Sessions"
     )
-    .i-hugeicons-teaching
+    .i-hugeicons-conversation
 
   a.button(
-    title="Shop"
+    title="Print Shop"
     href="/shop/"
     :class="{ active: route.path.includes('shop') }"
-    v-tooltip.right="'Shop'"
-    aria-label="Shop"
+    v-tooltip.right="'Print Shop'"
+    aria-label="Print Shop"
     )
-    .i-la-shopping-bag
+    .i-hugeicons-shopping-basket-01
 
   //- a.button(
     title="Academy"
@@ -156,8 +156,8 @@ nav.bar
     v-tooltip.right="'Transport'"
     :style="{ borderColor: !tempo.blink ? tempo.color : '' }"
     ) 
-    .i-mdi-metronome.-mt-6px.mb-4px
-    .absolute.text-xs.-bottom-2px {{ tempo.bpm.toFixed() }}
+    .i-hugeicons-metronome.-mt-6px.mb-6px.-mr-5px
+    .absolute.text-xs.bottom-0 {{ tempo.bpm.toFixed() }}
 
   //- button.scale-80.rounded-lg.flex.flex-col.gap-1.border-3.h-12.relative(
   //-   :inert="pianoOpen"
@@ -177,7 +177,7 @@ nav.bar
     v-tooltip.right="'Audio input/output'"
     :style="{ color: mic.opened ? 'red' : '' }"
     )
-    .i-la-microphone
+    .i-hugeicons-mic-02
 
   .spacer
 
@@ -188,7 +188,7 @@ nav.bar
     v-tooltip.right="'Draw on the screen'"
     aria-label="Toggle screen drawing"
     )
-    .i-carbon-pen 
+    .i-hugeicons-pen-01
   state-dark
   full-screen
 

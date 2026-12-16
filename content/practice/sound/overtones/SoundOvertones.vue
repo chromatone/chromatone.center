@@ -306,8 +306,8 @@ function calcCents(base, freq) {
         v-tooltip.bottom="'Toggle animation'"
         @click="time.move = !time.move"
       )
-        .i-la-play(v-if="!time.move")
-        .i-la-pause(v-if="time.move")
+        .i-hugeicons-play(v-if="!time.move")
+        .i-hugeicons-pause(v-if="time.move")
       control-rotary(
         v-model="overtones.count"
         v-tooltip.bottom="'Number of harmonics'"

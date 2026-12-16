@@ -107,7 +107,7 @@ function play() {
   .text-2xl MIDI Recorder
   .flex.flex-wrap
     button(@click="play()")
-      .i-la-play(v-if="!map.playing")
+      .i-hugeicons-play(v-if="!map.playing")
       .i-la-stop(v-else)
     button(@click="map.recording = !map.recording")
       .i-la-circle(:style="{ color: map.recording ? 'red' : '' }")

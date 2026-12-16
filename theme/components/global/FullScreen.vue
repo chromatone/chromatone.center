@@ -40,7 +40,7 @@ button(
   @click="toggle()"
   v-tooltip.left="'Toggle fullscreen'"
   )
-  .i-la-expand
+  .i-hugeicons-full-screen
 </template>
 
 <style lang="postcss" scoped></style>

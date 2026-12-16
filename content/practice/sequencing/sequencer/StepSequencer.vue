@@ -252,12 +252,12 @@ function borderColor(cell, r) {
           v-if="!state.playing" 
           v-tooltip.bottom="'Play'" 
           @click="state.playing = true")
-          .i-la-play
+          .i-hugeicons-play
         button.text-button(
           v-if="state.playing" 
           v-tooltip.bottom="'Pause'" 
           @click="state.playing = false")
-          .i-la-pause
+          .i-hugeicons-pause
         button.text-button(
           v-tooltip.bottom="'Stop'" 
           @click="reset()")

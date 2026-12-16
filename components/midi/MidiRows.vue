@@ -86,8 +86,8 @@ function useMidiTracks() {
 			.i-la-circle(v-if="!row.recording")
 			.i-mdi-checkbox-blank-circle(v-else)
 		button(@click="tempo.playing = !tempo.playing")
-			.i-la-play(v-if="!tempo.playing")
-			.i-la-pause(v-else)
+			.i-hugeicons-play(v-if="!tempo.playing")
+			.i-hugeicons-pause(v-else)
 		button(@click="tempo.stopped = Date.now()")
 			.i-la-stop
 		button(@click="track.notes = []")

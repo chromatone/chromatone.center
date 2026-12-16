@@ -32,8 +32,8 @@ var isFirefox = navigator.userAgent.toLowerCase().indexOf("firefox") > -1;
       .flex
         .is-group.flex
           button.play.text-button(@click="midi.playing = !midi.playing")
-            .i-la-play(v-if="!midi.playing")
-            .i-la-pause(v-else)
+            .i-hugeicons-play(v-if="!midi.playing")
+            .i-hugeicons-pause(v-else)
           button.text-button.border(@click="stopAll()")
             .i-la-stop
         .text-button.items-center.flex.w-4em.transition-all.duration-50.cursor-pointer.flex(

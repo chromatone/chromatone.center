@@ -20,23 +20,23 @@ function drag(event) {
     button.relative.overflow-hidden(
       style="grid-area: CLICK", 
     :style="{ color: tempo.blink ? tempo.color : 'currentColor' }", @click="tempo.mute = !tempo.mute", aria-label="Toggle metronome", v-tooltip.top="'Toggle metronome'")
-      .i-mdi-metronome.z-4(style="transition: all 300ms ease-out;", :transform="`scale(${!tempo.mute && tempo.blink ? 1.1 : 1})`", :style="{ opacity: tempo.mute ? 0.3 : 1 }").
+      .i-hugeicons-metronome.z-4.-mr-4px(style="transition: all 300ms ease-out;", :transform="`scale(${!tempo.mute && tempo.blink ? 1.1 : 1})`", :style="{ opacity: tempo.mute ? 0.3 : 1 }").
 
 
       beat-move.opacity-30.z-2.absolute.top-0.bottom-0.w-full.h-full(:progress="tempo.progress", :color="tempo.color", :stroke="10")
     button(style="grid-area: PLAY", @click="tempo.playing = !tempo.playing", v-tooltip.top="'Play'")
-      .i-la-play(v-if="!tempo.playing")
-      .i-la-pause(v-else)
+      .i-hugeicons-play(v-if="!tempo.playing")
+      .i-hugeicons-pause(v-else)
     button(style="grid-area: STOP", @click="tempo.stopped = Date.now()", v-tooltip.bottom="'Stop'")
-      .i-la-stop
+      .i-hugeicons-stop
     button(style="grid-area: MINUS", @click="tempo.set(-1)", v-tooltip.bottom="'Subtract 1 BPM'")
-      .i-la-minus
+      .i-hugeicons-minus
     button(style="grid-area: PLUS", @click="tempo.set(1)", v-tooltip.bottom="'Add 1 BPM'")
-      .i-la-plus
+      .i-hugeicons-plus
     button(style="grid-area: DIVIDE", @click="tempo.set(-tempo.bpm / 2)", v-tooltip.top="'Half speed'")
-      .i-la-slash
+      .i-hugeicons-divide
     button(style="grid-area: MULTIPLY", @click="tempo.set(tempo.bpm)", v-tooltip.top="'Double speed'")
-      .i-la-times
+      .i-hugeicons-multiplication-sign
     button.relative.touch-none.text-center.flex(style="grid-area: BPM", v-drag="drag", :class="{ active: tuner.blink }", :style="{ borderColor: tempo.blink ? tempo.color : 'currentColor' }")
       .font-bold.font-mono.flex-1.-mt-4.flex.justify-center.items-end(style="font-variant-numeric: tabular-nums")
         .text-4xl {{ tempo.bpm.toFixed(0) }}
@@ -48,15 +48,15 @@ function drag(event) {
       .text-sm.mt-1px.absolute.bottom-3 Hz
     control-knob.font-bold.w-full(style="grid-area: NOTE", v-model="tempo.volume", :min="0", :max="1", :step="0.01", param="VOL", :cc="16", v-tooltip.top="'Metronome volume'")
     button(style="grid-area: TAP", @mousedown.stop.prevent="tapTempo.tap()", @touchstart.stop.prevent="tapTempo.tap()", :class="{ active: tapTempo.last }", v-tooltip.bottom="'Tap tempo'")
-      .i-fluent-tap-double-20-regular.mt-1
+      .i-hugeicons-tap-03.mt-1
     button(style="grid-area: TAPPED", v-tooltip.bottom="'Click to set tap tempo'", @click="tapTempo.bpm && tapTempo.last ? tempo.bpm = tapTempo.bpm : tapTempo.tap()")
       .font-bold(v-if="tapTempo.bpm && tapTempo.last") {{ tapTempo.bpm.toFixed(1) }}
       .opacity-40(v-else) TAP
     button(style="grid-area: GUESS", @click="!tuner.initiated ? init() : (tuner.listen = !tuner.listen)", v-tooltip.top="'Guess tempo from audio'")
       template(v-if="!tuner.listen")
-        .i-tabler-ear
+        .i-hugeicons-ear
       template(v-else)
-        .i-tabler-ear-off
+        .i-hugeicons-ear-off
     button.duration-100(style="grid-area: GUESSED", v-tooltip.top="'Click to set guessed tempo'", :class="{ active: tuner.blink }", @click="!tuner.initiated ? init() : tuner.listen && tuner.bpm ? tempo.bpm = tuner.bpm : tuner.listen = true")
       .font-bold(v-if="tuner.listen") {{ tuner.bpm.toFixed(0) }}
       .opacity-40(v-else) GUESS

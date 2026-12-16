@@ -85,11 +85,8 @@ const touchPoints = new Map()
 // Rotation state for smooth tonic-based rotation
 const currentRotation = ref(0)
 const targetRotation = computed(() => {
-  // Calculate target rotation: we want the tonic to be at the top (90 degrees in SVG coordinates)
-  // Each note is 30 degrees apart
-  // Tonic 0 (C) should be at top, so rotation should be -0 * 30 = 0
-  // Tonic 1 (C#) should be at top, so rotation should be -1 * 30 = -30
-  return -globalScale.tonic * 30
+  // Calculate target rotation: we want the tonic to be at the bottom (270 degrees in SVG coordinates)
+  return (-globalScale.tonic + 6) * 30
 })
 
 // Smooth rotation animation
@@ -113,10 +110,11 @@ const animateRotation = useDebounceFn(() => {
   }
 }, 16)
 
-// Watch for tonic changes and trigger rotation
-watch(() => globalScale.tonic, () => {
-  animateRotation()
-}, { immediate: true })
+onMounted(() => {
+  watch(() => globalScale.tonic, () => {
+    animateRotation()
+  }, { immediate: true })
+})
 
 useGesture({
   onTouchstart: handleTouchStart,

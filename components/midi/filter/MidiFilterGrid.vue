@@ -105,7 +105,7 @@ function play() {
         .i-la-upload
       input#upload.p-2.w-18em.cursor-pointer(@change="uploaded" type="file" accept="audio/midi")
     button(@click="play()")
-      .i-la-play(v-if="!map.playing")
+      .i-hugeicons-play(v-if="!map.playing")
       .i-la-stop(v-else)
     button(@click="clear()")
       .i-la-trash-alt

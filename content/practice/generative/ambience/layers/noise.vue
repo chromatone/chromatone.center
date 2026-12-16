@@ -52,8 +52,8 @@ watch(active, a => {
   .flex.items-center
     .font-bold NOISE
     button.p-2(@click="active = !active")
-      .i-la-play(v-if="!active")
-      .i-la-pause(v-else)
+      .i-hugeicons-play(v-if="!active")
+      .i-hugeicons-pause(v-else)
   .flex.flex-wrap.gap-4
     clamped-noise(
       title="Bit crusher" 

@@ -72,11 +72,11 @@ const started = useDateFormat(() => audio.started, 'YYYY MMM DD @ HH:MM:ss  ')
 
       .col-span-3.flex.flex-wrap.m-2.flex.flex-wrap.justify-center(v-if="audio?.started")
         button.text-button(@click="transport.play()")
-          .i-la-play
+          .i-hugeicons-play
         button.text-button(@click=" transport.pause()")
-          .i-la-pause
+          .i-hugeicons-pause
         button.text-button(@click="transport.stop()")
-          .i-la-stop
+          .i-hugeicons-stop
 
     .text-right Started At:
     .p-0.font-bold {{ transport?.started?.toFixed(2) || 0 }}

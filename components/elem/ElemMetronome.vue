@@ -71,8 +71,8 @@ const started = ref(false)
   .flex.flex-wrap.m-2.flex.flex-wrap.gap-4
     .is-group.items-center.flex.p-2.flex-wrap(style="flex: 160px")
       button.text-button(@click="time.isPlaying ? transport.pause() : transport.play()" v-show="started")
-        .i-la-play(v-if="!time.isPlaying")
-        .i-la-pause(v-else)
+        .i-hugeicons-play(v-if="!time.isPlaying")
+        .i-hugeicons-pause(v-else)
       button.text-button(@click="transport.stop()" v-show="started")
         .i-la-stop
       button.text-button(@click="started = true; controls['time:click'] = controls['time:click'] ? 0 : 1") 

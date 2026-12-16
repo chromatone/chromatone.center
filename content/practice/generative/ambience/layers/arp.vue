@@ -68,8 +68,8 @@ watch(active, a => {
   .flex.items-center.flex-wrap
     .font-bold Pluck
     button.p-2(@click="active = !active")
-      .i-la-play(v-if="!active")
-      .i-la-pause(v-else)
+      .i-hugeicons-play(v-if="!active")
+      .i-hugeicons-pause(v-else)
     .flex.flex-wrap.gap-2
       button.p-1.text-xs(
         v-for="(n, i) in notes" 

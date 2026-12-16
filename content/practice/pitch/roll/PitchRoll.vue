@@ -135,8 +135,8 @@ function clear() {
       )
   .flex.gap-2.w-full.p-2.items-center.absolute.bottom-4(v-if="tuner.note")
     .btn(@click="draw.running = !draw.running")
-      .i-la-play(v-if="!draw.running")
-      .i-la-pause(v-else)
+      .i-hugeicons-play(v-if="!draw.running")
+      .i-hugeicons-pause(v-else)
     .btn(@click="clear()")
       .i-la-times
     .flex-1

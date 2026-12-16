@@ -160,8 +160,8 @@ function dragSpeed(drag) {
       .i-la-arrow-up(v-if="state.direction == 1")
       .i-la-arrow-left(v-if="state.direction == 0")
     button.absolute.bottom-2.right-2.p-2(@click="midi.playing = !midi.playing")
-      .i-la-play(v-if="!midi.playing")
-      .i-la-pause(v-else)
+      .i-hugeicons-play(v-if="!midi.playing")
+      .i-hugeicons-pause(v-else)
     button.absolute.bottom-2.left-2.p-2(@click="stopAll()")
       .i-la-stop
     .absolute.bottom-1.left-8.text-white.p-2

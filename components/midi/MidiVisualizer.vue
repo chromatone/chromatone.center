@@ -112,7 +112,7 @@ function play() {
         accept="audio/midi"
         @change="uploaded" )
     button(@click="play()")
-      .i-la-play(v-if="!map.playing")
+      .i-hugeicons-play(v-if="!map.playing")
       .i-la-stop(v-else)
     button(@click="clear()")
       .i-la-trash-alt

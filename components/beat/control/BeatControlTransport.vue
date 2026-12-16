@@ -24,10 +24,10 @@ g.transport(
     g(
       transform="translate(-2,4)"
     )
-      i-la-play(
+      i-hugeicons-play(
         v-if="!tempo.playing"
       )
-      i-la-pause(
+      i-hugeicons-pause(
         v-else
       )
   g.btn.cursor-pointer(

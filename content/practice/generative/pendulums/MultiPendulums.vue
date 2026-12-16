@@ -68,8 +68,8 @@ function usePendulum(octaveOffset = 0) {
   button.p-2.border-1.border-dark-100.dark-border-light-300(@click="tempo.stopped = true")
     .i-la-stop
   button.p-2.border-1.border-dark-100.dark-border-light-300(@click="tempo.playing = !tempo.playing")
-    .i-la-play(v-if="!tempo.playing")
-    .i-la-pause(v-else)
+    .i-hugeicons-play(v-if="!tempo.playing")
+    .i-hugeicons-pause(v-else)
   .flex-1
   .p-2.text-xs.font-mono.border-1.border-dark-100.dark-border-light-300 {{ tempo.ticks }}
 

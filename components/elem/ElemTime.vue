@@ -70,9 +70,9 @@ ControlRotary(v-model="controls['time:volume']")
 
 //-       .col-span-3.flex.flex-wrap.m-2.flex.flex-wrap.justify-center(v-if="audio?.started")
 //-         button.text-button(@click="play()")
-//-           .i-la-play
+//-           .i-hugeicons-play
 //-         button.text-button(@click="pause()")
-//-           .i-la-pause
+//-           .i-hugeicons-pause
 //-         button.text-button(@click="stop()")
 //-           .i-la-stop
 

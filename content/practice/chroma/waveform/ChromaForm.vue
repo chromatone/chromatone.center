@@ -122,8 +122,8 @@ const sumColor = computed(() => {
       button(
         @click="moving = !moving"
       )
-        .i-la-pause(v-if="moving")
-        .i-la-play(v-else)
+        .i-hugeicons-pause(v-if="moving")
+        .i-hugeicons-play(v-else)
 
       button(
         @click="sounding = !sounding"

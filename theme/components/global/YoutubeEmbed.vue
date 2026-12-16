@@ -14,7 +14,7 @@ const loaded = ref(false)
     v-if="!loaded"
     @click="loaded = true")
     img.w-full(:src="`https://img.youtube.com/vi/${video}/hqdefault.jpg`")
-    .i-la-play-circle.text-xl.scale-60
+    .i-hugeicons-play-circle.text-xl.scale-60
   iframe.overflow-hidden(
     v-else
     loading="lazy"

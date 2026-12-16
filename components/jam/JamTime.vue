@@ -43,8 +43,8 @@ const transport = computed(() => {
 		//- 	button(
 		//- 		@click="tempo.playing = !tempo.playing"
 		//- 		)
-		//- 		.i-la-play(v-if="!tempo.playing")
-		//- 		.i-la-pause(v-else)
+		//- 		.i-hugeicons-play(v-if="!tempo.playing")
+		//- 		.i-hugeicons-pause(v-else)
 
 		//- .p-1.flex.gap-2.items-center.border-1.rounded.cursor-pointer.border-opacity-60.border-light-500
 		//- 	.i-la-slash(@click="tempo.bpm = tempo.bpm/2")

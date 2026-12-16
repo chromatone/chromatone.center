@@ -296,7 +296,8 @@ function handleTouchEnd({ event }) {
             :transform="`rotate(${pitch * 30}) translate(2,-120) `"
             :fill="note.note.length > 1 ? '#222' : '#eee'"
             :opacity="activeChromaMidi[pitch] ? 1 : note.inScale ? 0.9 : 0.5 + (0.3 * (globalScale.suppressed))"
-            style="transition: all 100ms ease-out"
+            style="transition: all 100ms ease-out; "
+            :style="{ filter: `brightness(${activeChromaMidi[pitch] ? 1.8 : (note.inScale ? 1.5 : 1)})` }"
             filter="url(#shadow)"
             ) 
             path(

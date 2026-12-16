@@ -35,7 +35,7 @@ var isFirefox = navigator.userAgent.toLowerCase().indexOf("firefox") > -1;
             .i-hugeicons-play(v-if="!midi.playing")
             .i-hugeicons-pause(v-else)
           button.text-button.border(@click="stopAll()")
-            .i-la-stop
+            .i-hugeicons-stop
         .text-button.items-center.flex.w-4em.transition-all.duration-50.cursor-pointer.flex(
           @mousedown="midiAttack(midi.note)"
           @mouseup="midiRelease(midi.note)"

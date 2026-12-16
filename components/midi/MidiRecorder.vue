@@ -108,7 +108,7 @@ function play() {
   .flex.flex-wrap
     button(@click="play()")
       .i-hugeicons-play(v-if="!map.playing")
-      .i-la-stop(v-else)
+      .i-hugeicons-stop(v-else)
     button(@click="map.recording = !map.recording")
       .i-la-circle(:style="{ color: map.recording ? 'red' : '' }")
     button(@click="clear()")

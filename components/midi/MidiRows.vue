@@ -89,7 +89,7 @@ function useMidiTracks() {
 			.i-hugeicons-play(v-if="!tempo.playing")
 			.i-hugeicons-pause(v-else)
 		button(@click="tempo.stopped = Date.now()")
-			.i-la-stop
+			.i-hugeicons-stop
 		button(@click="track.notes = []")
 			.i-la-trash-alt
 		button(@click="meter.over++")

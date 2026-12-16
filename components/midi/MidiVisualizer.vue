@@ -113,7 +113,7 @@ function play() {
         @change="uploaded" )
     button(@click="play()")
       .i-hugeicons-play(v-if="!map.playing")
-      .i-la-stop(v-else)
+      .i-hugeicons-stop(v-else)
     button(@click="clear()")
       .i-la-trash-alt
     //- button(@click="download")

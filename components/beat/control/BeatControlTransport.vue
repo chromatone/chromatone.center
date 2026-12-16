@@ -45,7 +45,7 @@ g.transport(
         width="70"
         height="80"
         )
-      i-la-stop(
+      i-hugeicons-stop(
       y="5"
     )
     

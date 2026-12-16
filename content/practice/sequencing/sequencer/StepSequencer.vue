@@ -261,7 +261,7 @@ function borderColor(cell, r) {
         button.text-button(
           v-tooltip.bottom="'Stop'" 
           @click="reset()")
-          .i-la-stop
+          .i-hugeicons-stop
   
 </template>
 

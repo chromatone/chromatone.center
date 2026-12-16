@@ -25,7 +25,7 @@ const MidiRoll = defineClientComponent(() => {
 3. Press the <i class="p-3 mr-1 i-la-arrow-up"></i> (<i class="p-3 mr-1 i-la-arrow-left"></i> ) button to change the plot direction
 4. Press the <i class="p-3 mr-1 i-la-expand"></i> button to expand the app to full screen
 5. Press the <i class="p-3 mr-1 i-hugeicons-play"></i>/<i class="p-3 mr-1 i-hugeicons-pause"></i> icon or anywhere on the canvas to send MIDI play/pause signal to all connected MIDI devices
-6. Press the <i class="p-3 mr-1 i-la-stop"></i> icon or double click on the canvas to send MIDI play/pause signal to all connected MIDI devices
+6. Press the <i class="p-3 mr-1 i-hugeicons-stop"></i> icon or double click on the canvas to send MIDI play/pause signal to all connected MIDI devices
 7. Use MIDI channel filter to show only the desired channels.
 
 :::

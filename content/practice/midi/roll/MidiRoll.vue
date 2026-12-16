@@ -163,7 +163,7 @@ function dragSpeed(drag) {
       .i-hugeicons-play(v-if="!midi.playing")
       .i-hugeicons-pause(v-else)
     button.absolute.bottom-2.left-2.p-2(@click="stopAll()")
-      .i-la-stop
+      .i-hugeicons-stop
     .absolute.bottom-1.left-8.text-white.p-2
       .text-lg {{ guessChords[0] }}
     .absolute.top-2.left-2.text-white.p-2(

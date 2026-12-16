@@ -39,7 +39,7 @@ const transport = computed(() => {
 		//- .flex-auto
 		//- .pt-4px.pb-5px.px-2.flex.gap-1.items-center.border-1.rounded.border-opacity-60.border-light-500.mr-2
 		//- 	button(@click="tempo.stopped = true")
-		//- 		.i-la-stop
+		//- 		.i-hugeicons-stop
 		//- 	button(
 		//- 		@click="tempo.playing = !tempo.playing"
 		//- 		)

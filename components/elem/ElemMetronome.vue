@@ -74,7 +74,7 @@ const started = ref(false)
         .i-hugeicons-play(v-if="!time.isPlaying")
         .i-hugeicons-pause(v-else)
       button.text-button(@click="transport.stop()" v-show="started")
-        .i-la-stop
+        .i-hugeicons-stop
       button.text-button(@click="started = true; controls['time:click'] = controls['time:click'] ? 0 : 1") 
         .i-la-volume-up(v-if="controls['time:click']")
         .i-la-volume-mute(v-else)

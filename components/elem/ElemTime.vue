@@ -74,7 +74,7 @@ ControlRotary(v-model="controls['time:volume']")
 //-         button.text-button(@click="pause()")
 //-           .i-hugeicons-pause
 //-         button.text-button(@click="stop()")
-//-           .i-la-stop
+//-           .i-hugeicons-stop
 
 //-     .text-right Started At:
 //-     .p-0.font-bold {{ controls['time:started'].toFixed(2) || 0 }}

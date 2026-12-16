@@ -77,7 +77,7 @@ const dragShift = (ev) => {
 <template lang="pug">
 .absolute.flex.flex-wrap.gap-1.w-full.p-1.select-none
   button.p-2.border-1.border-dark-100.dark-border-light-300(@click="tempo.stopped = true")
-    .i-la-stop
+    .i-hugeicons-stop
   button.p-2.border-1.border-dark-100.dark-border-light-300(@click="tempo.playing = !tempo.playing")
     .i-hugeicons-play(v-if="!tempo.playing")
     .i-hugeicons-pause(v-else)

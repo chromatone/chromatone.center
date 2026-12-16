@@ -69,6 +69,16 @@ nav.bar
   .spacer
 
   a.button(
+    title="Projects"
+    href="/projects/"
+    :class="{ active: route.path.includes('projects') }"
+    v-tooltip.right="'Projects'"
+    aria-label="Projects"
+    )
+    .i-hugeicons-layers-02
+
+
+  a.button(
     title="School: Courses teaching music theory and practice"
     href="https://school.chromatone.center/"
     target="_blank"
@@ -77,15 +87,6 @@ nav.bar
     aria-label="School"
     )
     .i-hugeicons-teacher
-
-  //- a.button(
-  //-   title="Projects"
-  //-   href="/projects/"
-  //-   :class="{ active: route.path.includes('projects') }"
-  //-   v-tooltip.right="'Projects'"
-  //-   aria-label="Projects"
-  //-   )
-  //-   .transition.scale-100.hover-op-100.op-70.i-la-layer-group
 
   a.button(
     title="Tutorship Sessions"

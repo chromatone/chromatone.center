@@ -1,0 +1,1 @@
+import{Nn as e}from"./theme.Ce2dkrcq.js";import{_t as t}from"./framework.C9eNepP6.js";var n=t({colorize:e(`colorize-notes`,!1)});export{n as t};

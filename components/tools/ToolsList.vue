@@ -13,15 +13,9 @@ const props = defineProps({
     flex="1 1 100px"
     )
     .p-0.flex.items-start(
-      v-if="tool?.cover"
-      style="flex: 0 0 180px")
-      img(
-
-        style="margin:0"
-        :src="`https://db.chromatone.center/assets/${tool?.cover}?quality=70&width=600&format=webp`")
-    .flex.flex-col.gap-2.p-2(
-      style="flex:1 1 160px"
-    )
+      v-if="tool?.cover && tool?.cover !== 'null'" style="flex: 0 0 180px")
+      img(style="margin:0" :src="tool?.cover")
+    .flex.flex-col.gap-2.p-2(style="flex:1 1 160px")
       .text-xl.font-bold {{ tool.title }}
       .text-xs.opacity-50.hover-opacity-100.transition {{ tool.url }}
       .text-sm {{ tool.description }}

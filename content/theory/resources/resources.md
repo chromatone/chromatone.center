@@ -1,10 +1,12 @@
 [exr] <https://chromatone.center/theory/resources/>  
 
-We list **Resources** {=exr:Resources .sh:NodeShape label} as all instances of the [resource] {+exr:Resource ?sh:targetClass} class that must have a **url** {=#url .sh:PropertyShape ?sh:property sh:name} that comes from a single [1] {sh:minCount sh:maxCount ^^xsd:integer} [url] {+exr:url ?sh:path} value. [It] {=exr:Resources} also must have a **title** {=#title .sh:PropertyShape ?sh:property sh:name} that comes from the single [1] {sh:minCount sh:maxCount ^^xsd:integer} [label] {+label ?sh:path} value [along] {=exr:Resources} with **description** {=#description .sh:PropertyShape ?sh:property sh:name} as the single [1] {sh:minCount sh:maxCount ^^xsd:integer} [comment] {+comment ?sh:path} [and] {=exr:Resources} an optional **cover** {=#cover .sh:PropertyShape ?sh:property sh:name} is the single [1] {sh:maxCount ^^xsd:integer} optional [cover] {+exr:cover ?sh:path} image URL on the server.
+# Theory resources for further independent explorations
+
+This is the curated **Resources** {=exr:Resources .sh:NodeShape label} list of all valuable music theory [resources] {+exr:Resource ?sh:targetClass} that must have a **url** {=#url .sh:PropertyShape ?sh:property sh:name} that comes from a single [1] {sh:minCount sh:maxCount ^^xsd:integer} [url] {+exr:url ?sh:path} value. [It] {=exr:Resources} also must have a **title** {=#title .sh:PropertyShape ?sh:property sh:name} that comes from the single [1] {sh:minCount sh:maxCount ^^xsd:integer} [label] {+label ?sh:path} value [along] {=exr:Resources} with **description** {=#description .sh:PropertyShape ?sh:property sh:name} as the single [1] {sh:minCount sh:maxCount ^^xsd:integer} [comment] {+comment ?sh:path} [and] {=exr:Resources} an optional **cover** {=#cover .sh:PropertyShape ?sh:property sh:name} is the single [1] {sh:maxCount ^^xsd:integer} optional [cover] {+exr:cover ?sh:path} image URL on the server.
     
 ## 63 In-Depth Synthesis Tutorials by Sound on Sound {=exr:49 .exr:Resource label}    
-[Link](https://sonicbloom.net/63-in-depth-synthesis-tutorials-by-sound-on-sound/) {?exr:url}    
-[a58ad86f-10b6-4557-92c3-727065953661] {exr:cover}    
+[Link](https://sonicbloom.net/63-in-depth-synthesis-tutorials-by-sound-on-sound/) {?exr:url}       
+![](https://db.chromatone.center/assets/a58ad86f-10b6-4557-92c3-727065953661?quality=70&width=200&format=webp) {?exr:cover} 
 ~~~ {comment}    
 The music magazine Sound on Sound has an amazing long running tutorial series on the topic. 63 tutorials total released from May 1999 to July 2004. From the basic components of a synth and different types of synthesis to synthesising all kinds of instruments whether it’s strings, brass, wind instruments or various percussive sounds. This tutorial series is certainly the most extensive of its kind on synthesis. Even for producers and musicians who are well acquainted with synthesis, there is something new to learn or knowledge to freshen up. All of the tutorials are still accessible, even if not directly via the magazine’s website. You can find them all listed below in chronological order.    
 ~~~    

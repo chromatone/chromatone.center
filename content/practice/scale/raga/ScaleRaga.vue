@@ -62,7 +62,7 @@ watch(() => state.current, raga => {
         ) {{ g }}
 
     .p-1.flex.flex-wrap.cursor-pointer.border-1.border-transparent(v-for="raga in mela[state.cat][state.group]" :key="raga" @click="state.chroma = raga.chroma" :class="{ active: state.chroma == raga.chroma }") 
-      .p-0.w-10rem.m-1 {{ raga.title }}
+      .p-0.w-10rem.m-1 {{ raga.num }}. {{ raga.title }}
       .flex-1
       chroma-line(:chroma="raga.chroma")
 </template>

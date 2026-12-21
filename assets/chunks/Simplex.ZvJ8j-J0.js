@@ -1,0 +1,1 @@
+import{F as e,et as t,n}from"./framework.Cruk7xEX.js";var r=n({},[[`render`,function(n,r){return t(),e(`p`,null,`Simplex`)}]]);export{r as default};

@@ -1,0 +1,1 @@
+import{F as e,L as t,et as n,n as r,nt as i}from"./framework.Cruk7xEX.js";var a={class:`button`},o=r({},[[`render`,function(r,o){return n(),e(`button`,a,[i(r.$slots,`default`,{},()=>[o[0]||=t(`Start`,-1)],!0)])}],[`__scopeId`,`data-v-fb351d24`]]);export{o as t};

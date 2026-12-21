@@ -36,10 +36,10 @@ const scale = computed(() => {
         .text-xl {{ scale?.title }}
     .flex.flex-wrap.gap-4
       template(v-for="(cat, c) in scale" :key="c")
-        .flex.flex-wrap.gap-1(v-if="c !== 'chroma' && c !== 'title' && c !== 'decimal'")
+        .flex.flex-wrap.gap-1
           .op-70.capitalize {{ c }}:
           template(v-if="Array.isArray(cat)")
-            .p-0(v-for="name in cat" :key="name") {{ name }}
+            .p-0(v-for="name in cat" :key="name") {{ name }}{{ cat.indexOf(name) < cat.length - 1 ? ', ' : '.' }}
           template(v-else)
-            .p-0 {{ cat }}
+            .p-0 {{ cat }}.
 </template>

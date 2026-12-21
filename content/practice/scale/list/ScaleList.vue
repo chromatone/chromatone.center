@@ -1,5 +1,4 @@
 <script setup>
-import scales from '#/db/scales/scale-names.yaml'
 import { globalScale, pitchColor, rotateArray } from '#/use';
 import { computed, ref } from 'vue';
 

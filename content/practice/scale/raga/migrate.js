@@ -3,10 +3,11 @@ import fs from 'fs'
 
 const ml = JSON.parse(fs.readFileSync('./melakarta.json', 'utf-8'))
 
-const rg = ml.map(r => `
-**${r.num}** {=mk:${r.num} .mk:Raga mk:num ^^xsd:integer}. **${r.title}** {label @sa-Latn} ([${r.sanskrit}] {mk:sanskrit @sa}) has chroma \`${r.chroma}\` {mk:chroma} and is read as ascending \`${r.asc}\` {mk:ascending} and descending \`${r.dec}\` {mk:descending} notes. It belongs to the *${r.category}* {+mk:${r.category.split(' ')[0].toLowerCase()} ?mk:madhyama} category and is a part of the *${r.group}* {+mk:${r.group.split(' ')[0].toLowerCase()} ?mk:chakra}.  `).join('\n')
+const rg = ml.map(r => `${r.num % 6 == 1 ? '\n### ' + r.group + '\n' : ""}
+**${r.num}** {=mk:${r.num} .mk:Raga mk:num ^^xsd:integer}. **${r.title}** {label @sa-Latn} ([${r.sanskrit}] {mk:sanskrit @sa}) has chroma \`${r.chroma}\` {mk:chroma} ([see also] {+cc:chroma/${r.chroma} ?seeAlso}) and is read as ascending \`${r.asc}\` {mk:ascending} and descending \`${r.dec}\` {mk:descending} notes. It belongs to the *${r.category}* {+mk:${r.category.split(' ')[0].toLowerCase()} ?mk:madhyama} category and is a part of the *${r.group}* {+mk:${r.group.split(' ')[0].toLowerCase()} ?mk:chakra}.  `).join('\n')
 
-const text = `[mk] <https://chromatone.center/practice/scale/raga/>
+const text = `[cc] <https://chromatone.center/>
+[mk] <cc:practice/scale/raga/>
 
 # Melakarta Raga System {=mk:Melakarta .prov:Entity label}
 

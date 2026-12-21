@@ -1,12 +1,10 @@
-import { createDirectus, rest, staticToken, readItems } from '@directus/sdk'
+import fs from 'fs'
+import { fileURLToPath } from 'url'
+import { evaluate } from 'mdld-parse'
 
 export default {
-  load: async () => await createDirectus('https://db.chromatone.center/').with(rest()).with(staticToken('W12HVtPiXYK3V5baFBO28I0XwgkGH9YY')).request(readItems('tools', {
-    sort: ['title'],
-    filter: {
-      type: {
-        _eq: 'resource'
-      }
-    }
-  }))
+  load: async () => {
+    const text = fs.readFileSync(fileURLToPath(new URL('./resources.mdld', import.meta.url)), 'utf-8')
+    return evaluate({ text }).records['https://chromatone.center/theory/resources/Resources']
+  }
 }

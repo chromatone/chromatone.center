@@ -126,7 +126,6 @@
 		"zzfx": "^1.4.0"
 	},
 	"devDependencies": {
-		"@directus/sdk": "^27.2.0",
 		"@iconify-json/bi": "^1.2.7",
 		"@iconify-json/bxs": "^1.2.3",
 		"@iconify-json/carbon": "^1.2.30",

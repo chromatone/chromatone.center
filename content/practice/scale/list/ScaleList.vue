@@ -3,6 +3,8 @@ import scales from '#/db/scales/scale-names.yaml'
 import { globalScale, pitchColor, rotateArray } from '#/use';
 import { computed, ref } from 'vue';
 
+import { data } from './chroma.data'
+
 const scale = computed(() => Object.values(scales).find(s => s.chroma == globalScale.chroma))
 
 const current = ref(851)
@@ -10,7 +12,6 @@ const current = ref(851)
 
 <template lang='pug'>
 .flex
-
   .flex.flex-col.overflow-y-scroll.min-w-40.p-2.max-h-90vh.items-start.overflow-x-hidden
     .font-mono.border-1.text-xs.flex.gap-1.p-1.rounded-lg.hover-bg-light-900.dark-hover-bg-dark-900.transition(
       v-for="scale in Object.values(scales)" :key="scale.chroma"

@@ -5,7 +5,9 @@
 		"**/*.vue"
 	],
 	"exclude": [
-		"node_modules"
+		"node_modules",
+		"dist",
+		"lib"
 	],
 	"compilerOptions": {
 		"paths": {
@@ -14,7 +16,6 @@
 			]
 		},
 		"jsx": "preserve",
-		"esModuleInterop": true,
 		"target": "esnext",
 		"module": "ESNext",
 		"moduleResolution": "bundler",
@@ -23,7 +24,6 @@
 		"isolatedModules": true,
 		"skipLibCheck": true,
 		"strict": true,
-		"allowSyntheticDefaultImports": true,
 		"outDir": "lib/types",
 		"types": [
 			"vite/client"

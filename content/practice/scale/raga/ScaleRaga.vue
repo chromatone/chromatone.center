@@ -2,17 +2,12 @@
 import { useStorage } from '@vueuse/core';
 import { reactive, computed, watch } from 'vue'
 
-const props = defineProps({
-  data: {
-    type: Object,
-    required: true
-  }
-})
+import { data } from './raga.data'
 
 let mela = {}
 
 for (let i = 0; i < 72; i++) {
-  let raga = props.data[i]
+  let raga = data[i]
   mela[raga.category] = mela[raga.category] || {}
   mela[raga.category][raga.group] = mela[raga.category][raga.group] || {}
   mela[raga.category][raga.group][raga.num] = raga
@@ -20,7 +15,7 @@ for (let i = 0; i < 72; i++) {
 
 const state = reactive({
   chroma: useStorage('degrees-chroma', '101011010100'),
-  current: computed(() => Object.values(props.data).find(raga => raga.chroma == state.chroma)),
+  current: computed(() => Object.values(data).find(raga => raga.chroma == state.chroma)),
   cat: 'Shuddha Madhyama',
   group: 'Indu Chakra',
 });

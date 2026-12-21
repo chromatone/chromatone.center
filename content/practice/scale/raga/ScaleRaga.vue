@@ -29,7 +29,7 @@ watch(() => state.current, raga => {
 </script>
 
 <template lang="pug">
-.flex.flex-wrap.embed
+.flex.flex-wrap.embed 
   .flex.flex-col(style="flex: 1 1 600px")
     scale-degrees-circle.w-full(
       v-model:chroma="state.chroma"

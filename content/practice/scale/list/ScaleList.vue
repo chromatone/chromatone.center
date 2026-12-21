@@ -5,16 +5,18 @@ import { computed, ref } from 'vue';
 
 import { data } from './chroma.data'
 
-const scale = computed(() => Object.values(scales).find(s => s.chroma == globalScale.chroma))
+const scale = computed(() => {
+  const d = data.find(s => s.chroma == globalScale.chroma)
+  return d
+})
 
-const current = ref(851)
 </script>
 
 <template lang='pug'>
 .flex
   .flex.flex-col.overflow-y-scroll.min-w-40.p-2.max-h-90vh.items-start.overflow-x-hidden
     .font-mono.border-1.text-xs.flex.gap-1.p-1.rounded-lg.hover-bg-light-900.dark-hover-bg-dark-900.transition(
-      v-for="scale in Object.values(scales)" :key="scale.chroma"
+      v-for="scale in data" :key="scale.chroma"
       @click="globalScale.chroma = scale.chroma"
       :style="{ borderColor: globalScale.chroma == scale.chroma ? '#888' : 'transparent' }"
       )
@@ -32,11 +34,12 @@ const current = ref(851)
         style="flex: 1 1 60%"
         v-model:chroma="globalScale.chroma" editable) 
         .text-xl {{ scale?.title }}
-    .flex.flex-wrap
-      .flex.flex-wrap.gap-4.p-1(v-for="(cat, c) in scale?.names")
-        .op-70 {{ c }}:
-        .p-0(v-for="name in cat" :key="name") {{ name }}
-
-    .flex.flex-col.gap-2.p-2 
-      .text-lg Total possible scales: {{ Object.keys(scales).length }} 
+    .flex.flex-wrap.gap-4
+      template(v-for="(cat, c) in scale" :key="c")
+        .flex.flex-wrap.gap-1(v-if="c !== 'chroma' && c !== 'title' && c !== 'decimal'")
+          .op-70.capitalize {{ c }}:
+          template(v-if="Array.isArray(cat)")
+            .p-0(v-for="name in cat" :key="name") {{ name }}
+          template(v-else)
+            .p-0 {{ cat }}
 </template>

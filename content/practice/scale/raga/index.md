@@ -8,10 +8,11 @@ layout: app
 
 <script setup>
 import { defineClientComponent } from 'vitepress'
+import { data } from './raga.data'
 
 const ScaleRaga = defineClientComponent(() => {
   return import('./ScaleRaga.vue')
 })
 </script>
 
-<ScaleRaga />
+<ScaleRaga :data="data" />

@@ -1,5 +1,6 @@
 <script setup>
-import { globalScale, pitchColor, notes, noteColor, getCircleCoord, playNoteOnce, rotateArray } from '#/use';
+import { globalScale, pitchColor, notes, noteColor, getCircleCoord, playNoteOnce, rotateArray, tempo, activeChromaMidi } from '#/use';
+import { playChroma, stopChroma } from '#/use/chroma';
 import { computed, nextTick, ref, watch } from 'vue';
 
 import { data } from './chroma.data'
@@ -38,6 +39,13 @@ function intervalFromTonic(pitch) {
   return intervals[(pitch - globalScale.tonic + 12) % 12]
 }
 
+const chromaIntervals = computed(() =>
+  globalScale.chroma.split('')
+    .map((bit, i) => bit == '1' ? intervals[i] : null)
+    .filter(Boolean)
+    .join(' ')
+)
+
 const flower = computed(() => {
   return notes.map((note, pitch) => {
     return {
@@ -46,6 +54,7 @@ const flower = computed(() => {
       inScale: globalScale.inScale(pitch),
       interval: intervalFromTonic(pitch),
       coord: getCircleCoord(pitch % 12, 12, size * 0.38, 0),
+      led: getCircleCoord(pitch % 12, 12, size * 0.38 * 1.16, 0),
       midi: pitch + 57 + (pitch < globalScale.tonic ? 12 : 0),
     }
   })
@@ -99,6 +108,19 @@ function rotateChroma(dir) {
   globalScale.chroma = chroma.join('')
 }
 
+const chordNotes = computed(() => {
+  return flower.value
+    .filter(n => n.inScale)
+    .sort((a, b) => ((a.pitch - globalScale.tonic + 12) % 12) - ((b.pitch - globalScale.tonic + 12) % 12))
+    .map(n => n.midi)
+})
+
+function arpeggiate() {
+  chordNotes.value.forEach((midi, i) => {
+    setTimeout(() => playNoteOnce(midi), i * 1000 / (2 * tempo.bpm / 60))
+  })
+}
+
 function togglePitch(pitch) {
   const i = (pitch - globalScale.tonic + 12) % 12
   const chroma = [...globalScale.chroma]
@@ -126,7 +148,7 @@ function togglePitch(pitch) {
     .flex.flex-wrap.gap-4.items-start.overflow-hidden
       svg.w-full.max-w-600px.flower-tilt(:viewBox="viewBox" style="touch-action: none")
         g(:transform="flowerTransform")
-          g.links
+          g.links(v-memo="[links, rotation]")
             g(v-for="(link, i) in links" :key="i")
               line(
                 :x1="link.x1" :y1="link.y1" :x2="link.x2" :y2="link.y2"
@@ -141,7 +163,7 @@ function togglePitch(pitch) {
                 fill="currentColor"
                 :transform="'rotate(' + (-rotation) + ' ' + link.lx + ' ' + link.ly + ')'"
                 ) {{ link.interval }}
-          g(v-for="note in flower" :key="note.pitch" class="cursor-pointer" @click="togglePitch(note.pitch)" @mouseenter="playNoteOnce(note.midi)" @touchstart="playNoteOnce(note.midi)")
+          g(v-for="note in flower" :key="note.pitch" class="cursor-pointer" @click="togglePitch(note.pitch)" @mouseenter="playNoteOnce(note.midi)" @touchstart="playNoteOnce(note.midi)" v-memo="[note, rotation, globalScale.tonic, activeChromaMidi[note.pitch]]")
             circle.transition(
               :cx="note.coord.x"
               :cy="note.coord.y"
@@ -169,6 +191,12 @@ function togglePitch(pitch) {
               fill="currentColor"
               :transform="'rotate(' + (-rotation) + ' ' + (note.coord.x * 1.32) + ' ' + (note.coord.y * 1.32) + ')'"
               ) {{ note.interval }}
+            circle.led(
+              :class="{ on: activeChromaMidi[note.pitch] }"
+              :cx="note.led.x"
+              :cy="note.led.y"
+              r="4.5"
+              )
         g.rotate-btns
           g.cursor-pointer.opacity-50.hover-opacity-100.transition(
             :transform="`translate(30, 30)`"
@@ -184,6 +212,23 @@ function togglePitch(pitch) {
             )
             circle(r="14" fill="#3333" stroke="currentColor" stroke-width="1")
             text(y="1" text-anchor="middle" dominant-baseline="middle" font-size="18" fill="currentColor") ↻
+        g.play-btns
+          g.cursor-pointer.opacity-50.hover-opacity-100.transition(
+            :transform="`translate(34, ${size - 8})`"
+            @pointerdown.prevent.stop="playChroma(globalScale.chroma, globalScale.tonic)"
+            @pointerup="stopChroma(globalScale.chroma, globalScale.tonic)"
+            @pointerleave="stopChroma(globalScale.chroma, globalScale.tonic)"
+            v-tooltip.top="'Play all notes simultaneously'"
+            )
+            rect(x="-26" y="-11" width="52" height="22" rx="11" fill="#3333" stroke="currentColor" stroke-width="1")
+            text(y="1" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="currentColor") CHORD
+          g.cursor-pointer.opacity-50.hover-opacity-100.transition(
+            :transform="`translate(${size - 44}, ${size - 8})`"
+            @click="arpeggiate"
+            v-tooltip.top="'Play notes in order'"
+            )
+            rect(x="-32" y="-11" width="64" height="22" rx="11" fill="#3333" stroke="currentColor" stroke-width="1")
+            text(y="1" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="currentColor") ARPEGGIO
 
       .flex.flex-wrap.gap-4.items-start(style="flex: 1 200px;")
         ControlScale(style="flex: 0 1 300px")
@@ -191,6 +236,8 @@ function togglePitch(pitch) {
           .flex.flex-col(style="flex:100%")
             span.op-50.text-sm.font-normal {{ scale?.octal }}
             .text-xl.font-bold {{ scale?.title }}
+            span.op-50.text-sm.font-mono {{ globalScale.chroma }}
+            span.op-50.text-sm {{ chromaIntervals }}
           template(v-for="(cat, c) in scale" :key="c")
             .flex.flex-wrap.gap-1
               .op-70.capitalize {{ c }}:
@@ -206,7 +253,19 @@ function togglePitch(pitch) {
 
 <style scoped>
 .flower-tilt {
-  transform: translateY(-30px) scale(1.1) perspective(800px) rotateX(28deg);
+  transform: translateY(-30px) scale(1) perspective(800px) rotateX(28deg);
   transform-origin: 50% 55%;
+}
+
+.led {
+  fill: #888;
+  opacity: 0.3;
+  transition: opacity 100ms ease, fill 100ms ease;
+  pointer-events: none;
+}
+
+.led.on {
+  fill: #fff;
+  opacity: 1;
 }
 </style>

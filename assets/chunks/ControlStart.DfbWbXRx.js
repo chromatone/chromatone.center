@@ -1,0 +1,1 @@
+import{F as e,L as t,n,rt as r,tt as i}from"./framework.9m6jnmFY.js";var a={class:`button`},o=n({},[[`render`,function(n,o){return i(),e(`button`,a,[r(n.$slots,`default`,{},()=>[o[0]||=t(`Start`,-1)],!0)])}],[`__scopeId`,`data-v-fb351d24`]]);export{o as t};

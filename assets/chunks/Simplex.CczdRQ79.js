@@ -1,0 +1,1 @@
+import{F as e,n as t,tt as n}from"./framework.9m6jnmFY.js";var r=t({},[[`render`,function(t,r){return n(),e(`p`,null,`Simplex`)}]]);export{r as default};

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Octal Chroma Explorer</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            background: #17191e;
+            color: #eee;
+            padding: 20px;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        h2 {
+            margin-bottom: 5px;
+        }
+
+        .muted {
+            color: #999;
+            font-size: 13px;
+        }
+
+        .digits,
+        .colors {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 18px 0;
+        }
+
+        .group {
+            text-align: center;
+        }
+
+        .group small {
+            display: block;
+            color: #aaa;
+            margin-bottom: 8px;
+        }
+
+        .bits {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .bit {
+            width: 38px;
+            height: 42px;
+            border: 1px solid #555;
+            border-radius: 7px;
+            background: #292d35;
+            color: #aaa;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .bit.on {
+            background: #f2f2f2;
+            color: #111;
+            border-color: white;
+        }
+
+        .bit.tonic {
+            background: #e4bd55;
+            color: #111;
+            border-color: #ffe08a;
+        }
+
+        .output {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-align: center;
+            margin: 24px 0 5px;
+        }
+
+        .colors>div {
+            height: 65px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            text-shadow: 0 1px 3px #333;
+        }
+
+        .colors small {
+            display: block;
+            text-align: center;
+            margin-top: 6px;
+            color: #aaa;
+            font-size: 12px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .actions button {
+            padding: 9px 13px;
+            background: #303640;
+            border: 1px solid #555;
+            color: white;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .actions button:hover {
+            background: #454d5a;
+        }
+
+        .intervals {
+            text-align: center;
+            color: #ccc;
+            margin: 15px 0;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Octal Chroma Explorer</h2>
+    <div class="muted">12-bit tonic-normalized chroma · 4 octal buckets</div>
+
+    <div class="digits" id="digits"></div>
+
+    <div class="output" id="octal">0o4000</div>
+    <div class="muted" style="text-align:center" id="binary"></div>
+
+    <div class="colors" id="colors"></div>
+
+    <div class="intervals" id="intervals"></div>
+
+    <div class="actions">
+        <button onclick="reset()">Reset</button>
+        <button onclick="preset('4220')">Major</button>
+        <button onclick="preset('4422')">Minor 7</button>
+        <button onclick="preset('5325')">Major scale</button>
+        <button onclick="randomSet()">Random</button>
+    </div>
+
+    <script>
+        const names = [
+            "P1", "m2", "M2", "m3", "M3", "P4",
+            "TT", "P5", "m6", "M6", "m7", "M7"
+        ];
+
+        const colors = [
+            "#000000", // 000 black
+            "#00aa00", // 001 green
+            "#0066ff", // 010 blue
+            "#00cccc", // 011 cyan
+            "#ff3333", // 100 red
+            "#ffcc00", // 101 yellow
+            "#cc33cc", // 110 magenta
+            "#ffffff"  // 111 white
+        ];
+
+        const colorNames = [
+            "Black", "Green", "Blue", "Cyan",
+            "Red", "Yellow", "Magenta", "White"
+        ];
+
+        let bits = Array(12).fill(0);
+        bits[0] = 1;
+
+        function render() {
+            const root = document.getElementById("digits");
+            root.innerHTML = "";
+
+            for (let g = 0; g < 4; g++) {
+                const group = document.createElement("div");
+                group.className = "group";
+                group.innerHTML = `<small>${["Texture", "Color", "Weight", "Space"][g]}</small>`;
+
+                const row = document.createElement("div");
+                row.className = "bits";
+
+                for (let j = 0; j < 3; j++) {
+                    const i = g * 3 + j;
+                    const b = document.createElement("button");
+                    b.className = "bit" + (bits[i] ? " on" : "") + (i === 0 ? " tonic" : "");
+                    b.textContent = bits[i];
+                    b.title = names[i];
+                    b.disabled = (i === 0);
+                    b.onclick = () => {
+                        bits[i] = 1 - bits[i];
+                        render();
+                    };
+                    row.appendChild(b);
+                }
+                group.appendChild(row);
+                root.appendChild(group);
+            }
+
+            let octals = [];
+            for (let g = 0; g < 4; g++) {
+                const v = bits.slice(g * 3, g * 3 + 3)
+                    .reduce((a, b) => a * 2 + b, 0);
+                octals.push(v);
+            }
+
+            document.getElementById("octal").textContent =
+                "0o" + octals.join("");
+
+            document.getElementById("binary").textContent =
+                bits.join("");
+
+            const colorBox = document.getElementById("colors");
+            colorBox.innerHTML = "";
+            octals.forEach((v, i) => {
+                const cell = document.createElement("div");
+                cell.innerHTML = `
+      <div style="background:${colors[v]}">${v}</div>
+      <small>${colorNames[v]}</small>`;
+                colorBox.appendChild(cell);
+            });
+
+            document.getElementById("intervals").innerHTML =
+                bits.map((b, i) => b ? `<b>${names[i]}</b>` : null)
+                    .filter(Boolean).join(" · ");
+        }
+
+        function reset() {
+            bits = Array(12).fill(0);
+            bits[0] = 1;
+            render();
+        }
+
+        function preset(value) {
+            bits = [...value].flatMap(d =>
+                parseInt(d, 8).toString(2).padStart(3, "0").split("").map(Number)
+            );
+            render();
+        }
+
+        function randomSet() {
+            bits = Array.from({ length: 12 }, () => Math.round(Math.random()));
+            bits[0] = 1;
+            render();
+        }
+
+        render();
+    </script>
+</body>
+
+</html>

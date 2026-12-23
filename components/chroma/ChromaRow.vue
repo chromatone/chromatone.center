@@ -18,11 +18,19 @@ const props = defineProps({
   editable: { type: Boolean, default: false, }
 });
 
+function chromaToInt(binaryString) {
+  return parseInt(binaryString, 2);
+}
+function toOctal(intVal) {
+  return '0o' + intVal.toString(8).padStart(4, '0');
+}
+
 const state = reactive({
   minor: "101101011010",
   chord: computed(() => ChordType.get(props.chroma)),
   scale: computed(() => ScaleType.get(props.chroma)),
   num: computed(() => Pcset.num(props.chroma)),
+  octal: computed(() => toOctal(chromaToInt(props.chroma))),
   intervals: computed(() => Pcset.intervals(props.chroma)),
   semitones: computed(() => {
     let arr = []
@@ -103,7 +111,7 @@ function arpeggiate(octave = false) {
         span(v-for="(semitone, s) in state.semitones" :key="s") {{ s != 0 ? '-' : '' }}{{ semitone }}
       .flex-1
 
-      .p-1(title="Pcset number") # {{ state.num }}
+      .p-1(title="octal index") # {{ state.octal.split('o')[1] }}
     .flex.flex-wrap.items-center.justify-between.p-2.gap-2(
       :class="{ 'w-full': true }"
       ) 

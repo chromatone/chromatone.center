@@ -3,6 +3,10 @@
         "title": "Unison",
         "chroma": "100000000000",
         "names": {
+            "Intervals": [
+                "P1",
+                "Octave"
+            ],
             "Western": [
                 "Unison",
                 "Monotonic"
@@ -13,11 +17,11 @@
         }
     },
     "3": {
-        "title": "Minor Second Ditone",
+        "title": "Minor Second",
         "chroma": "110000000000",
         "names": {
             "Intervals": [
-                "Minor Second Ditone"
+                "m2"
             ],
             "Western": [
                 "Semitone",
@@ -30,14 +34,14 @@
         }
     },
     "5": {
-        "title": "Vietnamese Ditonic",
+        "title": "Major Second",
         "chroma": "101000000000",
         "names": {
             "Exoticisms": [
                 "Vietnamese Ditonic"
             ],
             "Intervals": [
-                "Whole Tone Ditone"
+                "Whole Tone"
             ],
             "Southeast Asia": [
                 "Karen 2 Tone",
@@ -62,11 +66,11 @@
         }
     },
     "9": {
-        "title": "Minor Third Ditone",
+        "title": "Minor Third",
         "chroma": "100100000000",
         "names": {
             "Intervals": [
-                "Minor Third Ditone"
+                "Minor Third"
             ],
             "Dozenal": [
                 "3ian"
@@ -103,11 +107,11 @@
         }
     },
     "17": {
-        "title": "Major Third Ditone",
+        "title": "Major Third",
         "chroma": "100010000000",
         "names": {
             "Intervals": [
-                "Major Third Ditone"
+                "M3"
             ],
             "Dozenal": [
                 "4ian"
@@ -174,8 +178,11 @@
         "title": "Perfect Fourth",
         "chroma": "100001000000",
         "names": {
+            "Intervals": [
+                "P4"
+            ],
             "Western": [
-                "Perfect Fourth"
+                "Fourth"
             ],
             "Southeast Asia": [
                 "MiaoYao 2 Tone"
@@ -511,9 +518,12 @@
         }
     },
     "129": {
-        "title": "Niagari Ditonic",
+        "title": "Perfect Fifth",
         "chroma": "100000010000",
         "names": {
+            "Intervals": [
+                "P5"
+            ],
             "Japanese": [
                 "Niagari Ditonic"
             ],
@@ -6136,14 +6146,14 @@
         }
     },
     "1025": {
-        "title": "Warao Ditonic",
+        "title": "Minor Seventh",
         "chroma": "100000000010",
         "names": {
             "Exoticisms": [
                 "Warao Ditonic"
             ],
             "Intervals": [
-                "Minor Seventh Ditone"
+                "m7"
             ],
             "Dozenal": [
                 "Tian"
@@ -13816,9 +13826,7 @@
         "chroma": "111111100001",
         "names": {
             "Western": [
-                "Octatonic Chromatic 2"
-            ],
-            "Western": [
+                "Octatonic Chromatic 2",
                 "Chromatic Octamode 7th Rotation"
             ],
             "Dozenal": [
@@ -16650,14 +16658,12 @@
         "chroma": "101100111001",
         "names": {
             "Western": [
-                "Double Harmonic Minor"
+                "Double Harmonic Minor",
+                "Hungarian Romani Minor"
             ],
             "Greek": [
                 "Niavent",
                 "Drómos Nihavént"
-            ],
-            "Western": [
-                "Hungarian Romani Minor"
             ],
             "Arabic": [
                 "Magam Nawa Athar"

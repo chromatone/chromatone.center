@@ -40,7 +40,8 @@ function dragDiv(drag) {
   division.value += drag.delta[0] - drag.delta[1]
 }
 
-const doubleScale = computed(() => (globalScale.set.chroma + globalScale.set.chroma + 1).split(''));
+const scaleChroma = computed(() => globalScale.set.empty ? globalScale.chroma : globalScale.set.chroma)
+const doubleScale = computed(() => (scaleChroma.value + scaleChroma.value + 1).split(''));
 
 function getChord(step) {
   let notes = Object.entries(step).map((entry) => {

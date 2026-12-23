@@ -41,7 +41,7 @@ const groupedScales = computed(() => {
 </script>
 
 <template lang="pug">
-chroma-keys.w-300px(v-model:pitch="globalScale.tonic" :chroma="globalScale.set.chroma" :title="false")
+chroma-keys.w-300px(v-model:pitch="globalScale.tonic" :chroma="globalScale.set.empty ? globalScale.chroma : globalScale.set.chroma" :title="false")
   select.m-2.rounded-xl.font-bold(v-model="globalScale.chroma")
     optgroup(:label="len + ' notes'" v-for="(group, len) in groupedScales" :key="group")
       option(v-for="scale in group" :key="scale.chroma" :value="scale.chroma") {{ notes[globalScale.tonic] }} {{ scale.name }}

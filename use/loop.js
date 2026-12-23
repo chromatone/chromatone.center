@@ -21,7 +21,7 @@ export function useLoop(order = 0) {
 
   const loop = reactive({
     pitch: computed(() => globalScale.tonic),
-    chroma: computed(() => globalScale.set.chroma),
+    chroma: computed(() => globalScale.set.empty ? globalScale.chroma : globalScale.set.chroma),
     metre: {
       over: useStorage(storageKey('over'), 4),
       under: useStorage(storageKey('under'), 4),

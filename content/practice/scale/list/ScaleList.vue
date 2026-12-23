@@ -1,6 +1,6 @@
 <script setup>
-import { globalScale, pitchColor, notes, noteColor, getCircleCoord, playNoteOnce } from '#/use';
-import { computed } from 'vue';
+import { globalScale, pitchColor, notes, noteColor, getCircleCoord, playNoteOnce, rotateArray } from '#/use';
+import { computed, nextTick, ref, watch } from 'vue';
 
 import { data } from './chroma.data'
 
@@ -9,8 +9,27 @@ const scale = computed(() => {
   return d
 })
 
+const list = ref()
+
+watch(() => globalScale.chroma, async () => {
+  await nextTick()
+  const chroma = globalScale.chroma
+  let target = list.value?.querySelector(`[data-chroma="${chroma}"]`)
+  if (!target) {
+    // chroma not in catalog (edited): scroll to the closest listed set
+    let best, bestDist = Infinity
+    for (const s of data) {
+      let dist = 0
+      for (let i = 0; i < 12; i++) if (s.chroma[i] != chroma[i]) dist++
+      if (dist < bestDist) { bestDist = dist; best = s }
+    }
+    target = list.value?.querySelector(`[data-chroma="${best?.chroma}"]`)
+  }
+  target?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+}, { immediate: true })
+
 const size = 320
-const pad = 30
+const pad = 20
 const viewBox = `${-pad} ${-pad} ${size + 2 * pad} ${size + 2 * pad}`
 
 const intervals = ['P1', 'm2', 'M2', 'm3', 'M3', 'P4', 'TT', 'P5', 'm6', 'M6', 'm7', 'M7']
@@ -65,12 +84,20 @@ const links = computed(() => {
         lx: mx, ly: my,
         interval,
         labeled,
-        color: noteColor((globalScale.tonic + span) % 12, 3, 1, 0.6),
+        color: noteColor((globalScale.tonic + span) % 12, 3, 1),
       })
     }
   }
   return out
 })
+
+function rotateChroma(dir) {
+  let chroma = globalScale.chroma.split('')
+  do {
+    chroma = rotateArray(chroma, dir)
+  } while (chroma[0] != '1')
+  globalScale.chroma = chroma.join('')
+}
 
 function togglePitch(pitch) {
   const i = (pitch - globalScale.tonic + 12) % 12
@@ -83,9 +110,10 @@ function togglePitch(pitch) {
 
 <template lang='pug'>
 .flex
-  .flex.flex-col.overflow-y-scroll.min-w-40.p-2.max-h-90vh.items-start.overflow-x-hidden
+  .flex.flex-col.overflow-y-scroll.min-w-40.p-2.max-h-90vh.items-start.overflow-x-hidden(ref="list")
     .font-mono.border-1.text-xs.flex.gap-1.p-1.rounded-lg.hover-bg-light-900.dark-hover-bg-dark-900.transition(
       v-for="scale in data" :key="scale.chroma"
+      :data-chroma="scale.chroma"
       @click="globalScale.chroma = scale.chroma"
       :style="{ borderColor: globalScale.chroma == scale.chroma ? '#888' : 'transparent' }"
       )
@@ -95,16 +123,14 @@ function togglePitch(pitch) {
         )
 
   .flex.flex-col.gap-4.p-4.w-full
-    span.op-50.text-sm.font-normal {{ scale?.octal }}
-    .text-xl.font-bold {{ scale?.title }}
-    .flex.flex-wrap.gap-4.items-start
-      svg.w-full.max-w-600px(:viewBox="viewBox" style="touch-action: none")
+    .flex.flex-wrap.gap-4.items-start.overflow-hidden
+      svg.w-full.max-w-600px.flower-tilt(:viewBox="viewBox" style="touch-action: none")
         g(:transform="flowerTransform")
           g.links
             g(v-for="(link, i) in links" :key="i")
               line(
                 :x1="link.x1" :y1="link.y1" :x2="link.x2" :y2="link.y2"
-                :stroke="link.color" stroke-width="1.5" stroke-linecap="round" opacity="0.35"
+                :stroke="link.color" stroke-width="2" stroke-linecap="round"
                 )
               text.select-none(
                 v-if="link.labeled"
@@ -112,7 +138,7 @@ function togglePitch(pitch) {
                 :font-size="size / 42"
                 text-anchor="middle"
                 dominant-baseline="middle"
-                fill="currentColor" class="op-60"
+                fill="currentColor"
                 :transform="'rotate(' + (-rotation) + ' ' + link.lx + ' ' + link.ly + ')'"
                 ) {{ link.interval }}
           g(v-for="note in flower" :key="note.pitch" class="cursor-pointer" @click="togglePitch(note.pitch)" @mouseenter="playNoteOnce(note.midi)" @touchstart="playNoteOnce(note.midi)")
@@ -143,19 +169,44 @@ function togglePitch(pitch) {
               fill="currentColor"
               :transform="'rotate(' + (-rotation) + ' ' + (note.coord.x * 1.32) + ' ' + (note.coord.y * 1.32) + ')'"
               ) {{ note.interval }}
-      ControlScale(
-        style="flex: 1; max-width:400px; margin: auto;"
-        )
-    .flex.flex-wrap.gap-1
-      template(v-for="(cat, c) in scale" :key="c")
-        .flex.flex-wrap.gap-1
-          .op-70.capitalize {{ c }}:
-          template(v-if="Array.isArray(cat)")
-            .p-0(v-for="name in cat" :key="name") {{ name }}{{ cat.indexOf(name) < cat.length - 1 ? ', ' : '.' }}
-          template(v-else)
-            .p-0 {{ cat }}.
-    .flex.flex-col.gap-4.w-full
-      ChromaRow(
-        v-model:chroma="globalScale.chroma" editable)
+        g.rotate-btns
+          g.cursor-pointer.opacity-50.hover-opacity-100.transition(
+            :transform="`translate(30, 30)`"
+            @click="rotateChroma(1)"
+            v-tooltip.top="'Rotate chroma counter-clockwise'"
+            )
+            circle(r="14" fill="#3333" stroke="currentColor" stroke-width="1")
+            text(y="1" text-anchor="middle" dominant-baseline="middle" font-size="18" fill="currentColor") ↺
+          g.cursor-pointer.opacity-50.hover-opacity-100.transition(
+            :transform="`translate(${size - 35}, 30)`"
+            @click="rotateChroma(-1)"
+            v-tooltip.top="'Rotate chroma clockwise'"
+            )
+            circle(r="14" fill="#3333" stroke="currentColor" stroke-width="1")
+            text(y="1" text-anchor="middle" dominant-baseline="middle" font-size="18" fill="currentColor") ↻
+
+      .flex.flex-wrap.gap-4.items-start(style="flex: 1 200px;")
+        ControlScale(style="flex: 0 1 300px")
+        .flex.flex-wrap.gap-1(style="flex: 1 200px")
+          .flex.flex-col(style="flex:100%")
+            span.op-50.text-sm.font-normal {{ scale?.octal }}
+            .text-xl.font-bold {{ scale?.title }}
+          template(v-for="(cat, c) in scale" :key="c")
+            .flex.flex-wrap.gap-1
+              .op-70.capitalize {{ c }}:
+              template(v-if="Array.isArray(cat)")
+                .p-0(v-for="name in cat" :key="name") {{ name }}{{ cat.indexOf(name) < cat.length - 1 ? ', ' : '.' }}
+              template(v-else)
+                .p-0 {{ cat }}.
+      .flex.flex-col.gap-4.w-full
+        ChromaRow(
+          v-model:chroma="globalScale.chroma" editable)
 
 </template>
+
+<style scoped>
+.flower-tilt {
+  transform: translateY(-30px) scale(1.1) perspective(800px) rotateX(28deg);
+  transform-origin: 50% 55%;
+}
+</style>

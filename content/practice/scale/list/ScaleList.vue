@@ -1,6 +1,6 @@
 <script setup>
-import { globalScale, pitchColor, rotateArray } from '#/use';
-import { computed, ref } from 'vue';
+import { globalScale, pitchColor, notes, noteColor, getCircleCoord, playNoteOnce } from '#/use';
+import { computed } from 'vue';
 
 import { data } from './chroma.data'
 
@@ -8,6 +8,76 @@ const scale = computed(() => {
   const d = data.find(s => s.chroma == globalScale.chroma)
   return d
 })
+
+const size = 320
+const pad = 30
+const viewBox = `${-pad} ${-pad} ${size + 2 * pad} ${size + 2 * pad}`
+
+const intervals = ['P1', 'm2', 'M2', 'm3', 'M3', 'P4', 'TT', 'P5', 'm6', 'M6', 'm7', 'M7']
+
+function intervalFromTonic(pitch) {
+  return intervals[(pitch - globalScale.tonic + 12) % 12]
+}
+
+const flower = computed(() => {
+  return notes.map((note, pitch) => {
+    return {
+      note,
+      pitch,
+      inScale: globalScale.inScale(pitch),
+      interval: intervalFromTonic(pitch),
+      coord: getCircleCoord(pitch % 12, 12, size * 0.38, 0),
+      midi: pitch + 57 + (pitch < globalScale.tonic ? 12 : 0),
+    }
+  })
+})
+
+const rotation = computed(() => (-globalScale.tonic + 6) * 30)
+const flowerTransform = computed(() => `translate(${size / 2}, ${size / 2}) rotate(${rotation.value})`)
+
+const links = computed(() => {
+  const act = flower.value.filter(n => n.inScale).map(n => n.pitch).sort((a, b) => a - b)
+  if (act.length < 2) return []
+  const seen = new Set()
+  const out = []
+  for (let i = 0; i < act.length; i++) {
+    for (let j = i + 1; j < act.length; j++) {
+      const p = act[i]
+      const q = act[j]
+      const a = flower.value[p].coord
+      const b = flower.value[q].coord
+      const dp = (p - globalScale.tonic + 12) % 12
+      const dq = (q - globalScale.tonic + 12) % 12
+      const span = dq >= dp ? dq - dp : dp - dq
+      const interval = intervals[span]
+      const labeled = !seen.has(interval)
+      if (labeled) seen.add(interval)
+      let mx = (a.x + b.x) / 2
+      let my = (a.y + b.y) / 2
+      const len = Math.hypot(mx, my)
+      if (len < size * 0.12) {
+        const k = (size * 0.15) / Math.max(len, 1)
+        mx *= k
+        my *= k
+      }
+      out.push({
+        x1: a.x, y1: a.y, x2: b.x, y2: b.y,
+        lx: mx, ly: my,
+        interval,
+        labeled,
+        color: noteColor((globalScale.tonic + span) % 12, 3, 1, 0.6),
+      })
+    }
+  }
+  return out
+})
+
+function togglePitch(pitch) {
+  const i = (pitch - globalScale.tonic + 12) % 12
+  const chroma = [...globalScale.chroma]
+  chroma[i] = chroma[i] == '1' ? '0' : '1'
+  globalScale.chroma = chroma.join('')
+}
 
 </script>
 
@@ -25,15 +95,58 @@ const scale = computed(() => {
         )
 
   .flex.flex-col.gap-4.p-4.w-full
-    .flex.flex-wrap.gap-4
-      ControlScale.flex-1(
-        style="flex: 0 1 300px"
+    span.op-50.text-sm.font-normal {{ scale?.octal }}
+    .text-xl.font-bold {{ scale?.title }}
+    .flex.flex-wrap.gap-4.items-start
+      svg.w-full.max-w-600px(:viewBox="viewBox" style="touch-action: none")
+        g(:transform="flowerTransform")
+          g.links
+            g(v-for="(link, i) in links" :key="i")
+              line(
+                :x1="link.x1" :y1="link.y1" :x2="link.x2" :y2="link.y2"
+                :stroke="link.color" stroke-width="1.5" stroke-linecap="round" opacity="0.35"
+                )
+              text.select-none(
+                v-if="link.labeled"
+                :x="link.lx" :y="link.ly"
+                :font-size="size / 42"
+                text-anchor="middle"
+                dominant-baseline="middle"
+                fill="currentColor" class="op-60"
+                :transform="'rotate(' + (-rotation) + ' ' + link.lx + ' ' + link.ly + ')'"
+                ) {{ link.interval }}
+          g(v-for="note in flower" :key="note.pitch" class="cursor-pointer" @click="togglePitch(note.pitch)" @mouseenter="playNoteOnce(note.midi)" @touchstart="playNoteOnce(note.midi)")
+            circle.transition(
+              :cx="note.coord.x"
+              :cy="note.coord.y"
+              :r="note.pitch == globalScale.tonic ? size / 14 : size / 18"
+              :fill="note.inScale ? noteColor(note.pitch, 3, 1, 0.9) : 'hsla(0deg,0%,50%,20%)'"
+              :stroke="note.pitch == globalScale.tonic ? 'currentColor' : 'transparent'"
+              stroke-width="3"
+              style="transition: all 200ms ease-out"
+              )
+            text.select-none(
+              :x="note.coord.x"
+              :y="note.coord.y"
+              :font-size="size / 24"
+              text-anchor="middle"
+              dominant-baseline="middle"
+              :fill="note.inScale ? '#fff' : '#999'"
+              :transform="'rotate(' + (-rotation) + ' ' + note.coord.x + ' ' + note.coord.y + ')'"
+              ) {{ note.note }}
+            text.select-none.op-60(
+              :x="note.coord.x * 1.32"
+              :y="note.coord.y * 1.32"
+              :font-size="size / 44"
+              text-anchor="middle"
+              dominant-baseline="middle"
+              fill="currentColor"
+              :transform="'rotate(' + (-rotation) + ' ' + (note.coord.x * 1.32) + ' ' + (note.coord.y * 1.32) + ')'"
+              ) {{ note.interval }}
+      ControlScale(
+        style="flex: 1; max-width:400px; margin: auto;"
         )
-      ChromaRow(
-        style="flex: 1 1 60%"
-        v-model:chroma="globalScale.chroma" editable) 
-        .text-xl {{ scale?.title }}
-    .flex.flex-wrap.gap-4
+    .flex.flex-wrap.gap-1
       template(v-for="(cat, c) in scale" :key="c")
         .flex.flex-wrap.gap-1
           .op-70.capitalize {{ c }}:
@@ -41,4 +154,8 @@ const scale = computed(() => {
             .p-0(v-for="name in cat" :key="name") {{ name }}{{ cat.indexOf(name) < cat.length - 1 ? ', ' : '.' }}
           template(v-else)
             .p-0 {{ cat }}.
+    .flex.flex-col.gap-4.w-full
+      ChromaRow(
+        v-model:chroma="globalScale.chroma" editable)
+
 </template>
